@@ -1,8 +1,26 @@
 # StudyLine
 
-Python/FastAPI office-hours queue MVP with MongoDB-backed courses, sections, sharing, and live queues.
+StudyLine replaces the hallway line for office hours with a shared queue. Students join a course session and see where they stand; TAs open sessions, call the next student, and manage the queue from a separate workspace.
 
-## Run
+**[Try the interactive demo](https://studyline.maxcai.dev/demo.html)** · [Live app](https://studyline.maxcai.dev/)
+
+No sign-in for the demo. Join the queue as a student, switch to the TA view, and serve the next student. The demo uses sample data and resets on demand.
+
+## How it works
+
+- **Students:** Join with a course code, select an office-hours session, and follow your queue position and estimated wait.
+- **TAs:** Manage sections and session schedules, see the questions in line, and call the next student.
+- **Backend:** A FastAPI service verifies Google sign-in, handles queue operations, and stores courses, sections, and queue state in MongoDB. The frontend uses JavaScript and polls for updates.
+
+## Engineering decisions
+
+- **Keep the queue usable without the model.** Question triage asks for structured output and falls back to rules when the model is unavailable. Joining and serving the queue do not depend on a successful model call.
+- **Avoid stale queue updates.** The client guards against overlapping polls so a slow response doesn't overwrite newer queue state.
+- **Separate the demo from production data.** The interactive tour runs on simulated state, so both roles can be explored without access to a live course.
+
+## Run locally
+
+You’ll need Python, Node.js/npm (for the launcher), MongoDB, and a Google OAuth web client for sign-in. OpenAI credentials are optional for local development.
 
 Create `.env` in the project root:
 
@@ -19,7 +37,7 @@ OPENAI_MODEL="gpt-5-mini"
 Install dependencies:
 
 ```powershell
-python -m pip install -r backend\requirements.txt
+python -m pip install -r backend/requirements.txt
 ```
 
 Start the Python backend and frontend:
@@ -59,11 +77,10 @@ After Render assigns the service URL, add its origin (for example,
 MongoDB Atlas must also allow connections from Render. Keep credentials in Render's environment
 settings; never commit `.env`.
 
-Every commit to the linked branch deploys automatically. Render checks `/health` and only sends
-traffic to a version that can connect to MongoDB.
+The provided Blueprint deploys on commits to its linked branch and uses `/health` to check connectivity.
 
 ## Main Pages
 
-- `frontend/demo.html`: self-contained recruiter demo of the student queue and TA workflow.
+- `frontend/demo.html`: self-contained interactive demo of the student queue and TA workflow.
 - `frontend/student.html`: student login, course dashboard, shared-code join, live section queue.
 - `frontend/ta.html`: TA login, course dashboard, weekly section schedule, past participated sections, sharing, editing, live queue.
