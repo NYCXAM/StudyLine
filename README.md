@@ -2,7 +2,7 @@
 
 StudyLine replaces the hallway line for office hours with a shared queue. Students join a course session and see where they stand; TAs open sessions, call the next student, and manage the queue from a separate workspace.
 
-**[Try the interactive demo](https://studyline.maxcai.dev/demo.html)** · [Live app](https://studyline.maxcai.dev/)
+**[Try the interactive demo](https://studyline.maxcai.dev/demo.html?ref=github)** · [Live app](https://studyline.maxcai.dev/?ref=github)
 
 No sign-in for the demo. Join the queue as a student, switch to the TA view, and serve the next student. The demo uses sample data and resets on demand.
 
